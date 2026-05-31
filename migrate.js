@@ -1,0 +1,132 @@
+const fs = require('fs');
+
+const rawData = [
+    "1 3188361838 AKRAM gali no.14 3500 5000",
+    "2 3452737902 AL-JANNAT WELFARE 4500 3500",
+    "3 ''' RIYAZ gali no.4 2000 4500",
+    "4 3191677388 MEEDO USTAAD 5000 2000",
+    "5 3022867440 SAJID GEO CLUB 2500 2500",
+    "6 3154952585 MAZHAR THALLAY WALA 13500 13500",
+    "7 3130253667 ARIF S-AREA 3000 3000",
+    "8 3118047938 ASHIQ WATER TANKER 18000 18000",
+    "9 IR IRFAN NAVY WALA 5500 5500",
+    "10 3002675874 ARIF PnT 10000 10000",
+    "11 3238255484 ASAD ELECTRICION 5000 5000",
+    "12 3181188710 UMAR BALOCH 5000 5000",
+    "13 ' SHEHANSHAH 1500 1500",
+    "14 3442504743 QARI QUBAH MASJID 3500 3500",
+    "15 3462077223 IRFAN POLICE WALA 4000 4000",
+    "16 3140277272 FAIZAN MURGI WALA 1500 1500",
+    "17 3122045534 gali no.6 4500 4500",
+    "18 3118442665 RAVI BANGASH gali 4500 4500",
+    "19 '' ISHAQ K SAMNY LADIES gali no.35 4500 4500",
+    "20 ' GHOUS PAK HOTEL K SATH 4500 4500",
+    "21 '' QARI MEHBOOB 4000 4000",
+    "22 3271325399 WELDING WALI GALI AMAA 7000 7000",
+    "23 '' MUNEER MASIH 4000 4000",
+    "24 3111277792 RASHID D.C OFFICE 3000 3000",
+    "25 3332457839 SAEED QURESHI 3000 3000",
+    "26 3313683317 SOLAR WALY CHACHA 3000 3000",
+    "27 '' NISAR gali no.4 5000 5000",
+    "28 ' ACHU CYLNCER WALA 6600 6600",
+    "29 3333555355 JAMEEL S-AREA 0 0",
+    "30 ''' QARI SAHAB 5000 5000",
+    "31 '' ASAD gali no.23 5000 5000",
+    "32 '' ABDULLAH FAIZI gali no.9 2000 2000",
+    "33 '' WAHAB PANI WALA 700 700",
+    "34 3022318721 SAKHI BHAI BAZAR WALY 4000 4000",
+    "35 3432001394 ASIF JHON gali no.25 5000 5000",
+    "36 ' SAJID gali no.8 5000 5000",
+    "37 314218205 MOOSA gali no.15 1000 1000",
+    "38 '' ZEESHAN ROBBAN gali no.13 5000 5000",
+    "39 '' JAMEEL S-AREA 5000 5000",
+    "40 '' BUTT BUILDING WALA 15750 15750",
+    "41 '' ABRO KA LARKO 2000 2000",
+    "42 '' MUNEER BHATTI gali no.5 4000 4000",
+    "43 '' MUEEZ S-AREA 500 500",
+    "44 '' AKMAL SAHAB HEAD COUNSTABLE 4500 4500",
+    "45 '' MUNEER ALI MECHANIC gali 9000 9000",
+    "46 '' JALAAL WALI GALI KAMRAN 4500 4500",
+    "47 BUDHA SUZUKI WALA 3000 3000",
+    "48 '' SAMI BHAI WELDING 0 0",
+    "49 3171039864 gali no.24 5000 5000",
+    "50 3009251490 UMAR FRIENDS BIRYANI 7000 7000",
+    "51 ' WAHAB PANI WALA 4300 4300",
+    "52 '' GHULAM ALI gali no.4 2500 2500",
+    "53 '' LADIES PPP 18500 18500",
+    "54 3208718491 NISAR HARDWARE 12300 12300",
+    "55 3112940623 DR.ADNAN 11000 11000",
+    "56 3132092592 MUNEER BHAI PnT 5000 5000",
+    "57 ''' ATIF JALAAL WALI GALI 4500 4500",
+    "58 3036392280 ASLAM BHAI gali no.10 32500 32500",
+    "59 '' FARAASAT BHAI PnT 0 0",
+    "60 3009227856 SAMSON KHOKHAR 24,500 24500",
+    "61 3222961505 ARSHAD gali no.11 11000 11000",
+    "62 '' SHUMAILA CHRISTIAN 10000 10000",
+    "63 '' PATRAS KHOKHAR 9000 9000",
+    "64 '' AKHTAR PATHAN 51000 51000",
+    "65 '' DHOBI SAMNAY WALA 4000 4000",
+    "66 '' KHALID DOODH WALA 3500 3500",
+    "67 '' SALEEM MOBILE PIPE FACTORY 9500 9500",
+    "68 '' SAEED PATHAN 31500 31500",
+    "69 '' SAFDAR gali no.2 4500 4500",
+    "70 3233336916 PnT B-5 AIJAZ BHAI 20000 20000",
+    "71 3453294651 IMRAN gali no.25 4500 4500",
+    "72 3113846810 AMEEN CHURCH CHRISTIAN ABADI 6000 6000",
+    "73 3082411820 USMAN FILTER WALA 6000 6000",
+    "74 '' LADIES gali no.13 9500 9500",
+    "75 3002740858 ABDUL SATTAR ABRO 21000 21000",
+    "76 '' TANVEER BRABAR WALA GHAR 4500 4500",
+    "77 3069167771 PADRI JACKOB 5000 5000",
+    "78 '' SHAIR WALI BUILDING SUNNY BHAI 4500 4500",
+    "79 3442924160 JABIN ASLAM PANI WALI GALI 5000 5000",
+    "80 '' AZHAR TOWER WALI GALI 8600 8600",
+    "81 '' SAJID KA BHAI gali no.8 5000 5000",
+    "82 '' SALEEM MAMU WALA HOTEL 3500 3500",
+    "83 3132478842 ARSHAD BHAI NIMKO WALA 5000 5000"
+];
+
+function cleanPhone(phone) {
+    if (!phone) return 'NULL';
+    const cleaned = phone.trim();
+    if (['11', '111', 'IR', '', "'", "''", "'''"].includes(cleaned) || !/[0-9]/.test(cleaned)) {
+        return 'NULL';
+    }
+    const numeric = cleaned.replace(/[^0-9]/g, '');
+    return numeric ? ("'" + numeric + "'") : 'NULL';
+}
+
+const records = rawData.map(line => {
+    const parts = line.trim().split(/\s+/);
+    const sNo = parts[0];
+    let phone = 'NULL';
+    let address = '';
+    let balance = 0;
+
+    const secondPart = parts[1];
+    if (/^[0-9]+$/.test(secondPart) || ['IR', "'", "''", "'''"].includes(secondPart)) {
+        phone = cleanPhone(secondPart);
+        balance = parseFloat(parts[parts.length - 1].replace(/,/g, '')) || 0;
+        address = parts.slice(2, parts.length - 1).join(' ');
+        if (parts.length > 5 && !isNaN(parseFloat(parts[parts.length - 2].replace(/,/g, '')))) {
+             address = parts.slice(2, parts.length - 2).join(' ');
+        }
+    } else {
+        phone = 'NULL';
+        balance = parseFloat(parts[parts.length - 1].replace(/,/g, '')) || 0;
+        address = parts.slice(1, parts.length - 1).join(' ');
+    }
+    return { address, phone, balance };
+});
+
+console.log("Parsed " + records.length + " records.");
+
+const sqlStatements = records.map(rec => {
+    const nameVal = rec.address.replace(/'/g, "''");
+    return "INSERT INTO customers (name_address, phone, current_balance) VALUES ('" + nameVal + "', " + rec.phone + ", " + rec.balance + ") ON CONFLICT (phone) DO UPDATE SET current_balance = EXCLUDED.current_balance;";
+});
+
+fs.writeFileSync('insert_data.sql', sqlStatements.join('\n'));
+console.log('Generated insert_data.sql');
+console.log('\nSample (First 5):');
+console.log(records.slice(0, 5));
